@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Templates pour la création d'un nouveau projet phpfpm",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "lint:stylelint:fix": "stylelint assets/scss/*.scss --fix",
     "lint:stylelint": "stylelint assets/scss/*.scss",
     "release": "release-it"

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run the same checks as CI before committing.
+set -e
+task lint:all

@@ -13,40 +13,77 @@
 ![All Contributors](https://img.shields.io/badge/all_contributors-4-orange.svg?style=flat-square)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
-## Need
-
-Software:
+## Prérequis
 
 - [task](https://taskfile.dev/)
-- [nodejs](https://nodejs.org/)
+- [nodejs](https://nodejs.org/) (version indiquée dans `.nvmrc`, actuellement 24)
 - [lampy](https://github.com/koromerzhin/lampy)
+- Docker + Docker Swarm
 
-Config:
+Hôte par défaut : `phpfpm.traefik.me`
 
-docker swarm
-
-Hosts:
-
-- phpmfpm.traefik.me
-
-## Download
+## Installation
 
 ```sh
 git clone --recursive git@github.com:hackariens/phpfpm.git phpfpm
 cd phpfpm
+npm install
+cp .env.example .env
 ```
 
-## Environnment
+Éditer `.env` selon l'environnement (voir `.env.example`).
 
-Edit .env with .env.example
+## Lancement
 
-## Launch
-
-``` sh
-task phpfpm:exec
+```sh
+task exec
 ```
 
-## Author
+Cette commande copie le SQL, télécharge les images, génère la configuration
+Apache, déploie la stack et attend que les services soient prêts.
+
+Commandes utiles :
+
+- `task shell` : ouvre un shell dans le conteneur `www`
+- `task cmd COMMAND="..."` : exécute une commande dans le conteneur `www`
+- `task composer:install` : installe les dépendances Composer
+- `task remove` : supprime la stack
+
+## Tests
+
+Les tests end-to-end Cypress sont dans `cypress/e2e/spec.cy.js` et ciblent `https://${SERVERNAME}`.
+
+```sh
+npx cypress run
+```
+
+Aucun test PHP n'est câblé (`apps/tests` et Behat sont vides). Le lint PHP
+utilise `apps/phpcs.xml.dist` et `apps/phpmd.xml`.
+
+## Lint
+
+```sh
+task lint:all
+```
+
+Exécute les linters YAML, Markdown, GitHub Actions et valide la configuration
+Docker Compose.
+
+Lint du style SCSS :
+
+```sh
+npm run lint:stylelint
+```
+
+## Structure
+
+- `apps/` : squelette applicatif (gitignored, non versionné)
+- `conf/` : configuration PHP et Apache
+- `database_init/` : scripts SQL initiaux
+- `cypress/` : tests end-to-end
+- `taskfiles/` : submodule de tâches partagées
+
+## Auteur
 
 👤 **koromerzhin**
 
@@ -60,8 +97,6 @@ task phpfpm:exec
 Contributions, issues and feature requests are welcome!
 Feel free to check
 [issues page](https://github.com/hackariens/phpfpm/issues).
-You can also take a look at the
-[contributing guide](https://github.com/hackariens/phpfpm/blob/develop/CONTRIBUTING.md).
 
 ## Show your support
 
@@ -97,10 +132,6 @@ Thanks goes to these wonderful people
 <!-- prettier-ignore-end -->
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the
-[all-contributors](https://github.com/all-contributors/all-contributors)
-specification. Contributions of any kind welcome!
 
 ---
 
